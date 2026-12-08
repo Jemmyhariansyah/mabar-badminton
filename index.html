@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mabar Badminton Rutin</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* Animasi halus untuk toast notification */
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translate(-50%, 16px);
+        }
+        to {
+          opacity: 1;
+          transform: translate(-50%, 0);
+        }
+      }
+      .toast-enter {
+        animation: slideUp 0.25s ease-out forwards;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+    <!-- Banner Mode Demo (Otomatis tersembunyi jika SCRIPT_URL sudah diisi) -->
+    <div id="demoBanner" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-center">
+      <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-amber-800">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-200 text-amber-900"> MODE DEMO </span>
+        <span>Data tersimpan sementara di browser. Isi <code class="font-mono bg-amber-100 px-1 rounded">SCRIPT_URL</code> di kode untuk menghubungkan ke Google Sheets.</span>
+      </div>
+    </div>
+
+    <!-- Header Sporty Bernuansa Lapangan Badminton -->
+    <header class="bg-gradient-to-br from-emerald-700 via-emerald-800 to-slate-900 text-white shadow-md">
+      <div class="max-w-3xl mx-auto px-4 pt-6 pb-8">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center border border-white/20 shrink-0">
+              <!-- Ikon Shuttlecock SVG -->
+              <svg class="w-6 h-6 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                <path d="M9.5 15.5 5 5l5 3 2-5 2 5 5-3-4.5 10.5" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Jadwal & Pendaftaran</p>
+              <h1 id="headerTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">Mabar Badminton Rutin</h1>
+            </div>
+          </div>
+          <span id="statusBadgeHeader" class="shrink-0 inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30"> Slot Tersedia </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="max-w-3xl w-full mx-auto px-4 -mt-4 pb-16 space-y-5 flex-1">
+      <!-- 1. Kartu Info Sesi Mabar -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+          <!-- Hari & Tanggal -->
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-medium">Hari & Tanggal</p>
+              <p id="infoTanggal" class="font-semibold text-slate-900">-</p>
+            </div>
+          </div>
+
+          <!-- Jam Main -->
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-medium">Jam Main & Lapangan</p>
+              <p class="font-semibold text-slate-900"><span id="infoJam">-</span> &bull; <span id="infoLapangan" class="text-emerald-700">-</span></p>
+            </div>
+          </div>
+
+          <!-- Lokasi GOR -->
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs text-slate-500 font-medium">Lokasi GOR</p>
+              <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                <p id="infoGor" class="font-semibold text-slate-900">-</p>
+                <a id="btnMaps" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-lg transition">
+                  Buka Maps
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Biaya & Info Transfer -->
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs text-slate-500 font-medium">Biaya Patungan (<span id="infoBiaya" class="text-slate-700 font-semibold">-</span>)</p>
+              <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                <p id="infoPembayaran" class="text-xs sm:text-sm font-semibold text-slate-900 break-all">-</p>
+                <button type="button" id="btnCopyRek" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg transition cursor-pointer">Salin Rek</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar Kuota -->
+        <div class="mt-5 pt-4 border-t border-slate-100">
+          <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+            <span class="font-semibold text-slate-700">Kuota Pemain</span>
+            <span id="quotaText" class="font-bold text-emerald-700">0 / 16 Slot Terisi</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="quotaBar" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navigasi Tab Utama -->
+      <div class="grid grid-cols-2 bg-slate-200/70 p-1 rounded-2xl">
+        <button type="button" id="tabBtnList" onclick="switchTab('list')" class="py-2.5 px-3 rounded-xl text-sm font-bold transition bg-white text-emerald-700 shadow-sm">Daftar &amp; Ngelist</button>
+        <button type="button" id="tabBtnShuffle" onclick="switchTab('shuffle')" class="py-2.5 px-3 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900">Acak Pasangan</button>
+      </div>
+
+      <!-- TAB 1: Form Ngelist + Daftar Peserta -->
+      <div id="tabContentList" class="space-y-5">
+        <!-- 2. Form Ngelist -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <h2 class="text-base font-bold text-slate-900">Form Ngelist Mabar</h2>
+            <span id="formSlotHint" class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg"> Masuk Peserta Utama </span>
+          </div>
+
+          <form id="ngelistForm" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Nama / Panggilan -->
+              <div>
+                <label for="inputNama" class="block text-xs font-semibold text-slate-700 mb-1"> Nama / Panggilan <span class="text-rose-500">*</span> </label>
+                <input
+                  type="text"
+                  id="inputNama"
+                  required
+                  placeholder="Contoh: Kang Jem"
+                  class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+                />
+              </div>
+
+              <!-- Nomor WA -->
+              <div>
+                <label for="inputWa" class="block text-xs font-semibold text-slate-700 mb-1"> Nomor WA <span class="text-slate-400 font-normal">(opsional)</span> </label>
+                <input
+                  type="tel"
+                  id="inputWa"
+                  placeholder="Contoh: 08123456789"
+                  class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Level Main -->
+              <div>
+                <label for="inputLevel" class="block text-xs font-semibold text-slate-700 mb-1"> Level Main </label>
+                <select id="inputLevel" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                  <option value="Santai">Santai</option>
+                  <option value="Menengah" selected>Menengah</option>
+                  <option value="Kompetitif">Kompetitif</option>
+                </select>
+              </div>
+
+              <!-- Catatan -->
+              <div>
+                <label for="inputCatatan" class="block text-xs font-semibold text-slate-700 mb-1"> Catatan <span class="text-slate-400 font-normal">(opsional)</span> </label>
+                <input
+                  type="text"
+                  id="inputCatatan"
+                  placeholder="Misal: datang agak telat"
+                  class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              id="btnSubmit"
+              class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              <span id="btnSubmitText">Ngelist Sekarang</span>
+              <svg id="btnSubmitSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+            </button>
+          </form>
+        </section>
+
+        <!-- 3. Daftar Peserta Utama & Waiting List -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Daftar Peserta</h2>
+              <p class="text-xs text-slate-500" id="listSubtitle">Memuat data peserta...</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btnRefresh" onclick="loadParticipants(true)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                <svg id="refreshIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+                Refresh
+              </button>
+              <button type="button" onclick="copyWhatsAppList()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Salin List WA
+              </button>
+            </div>
+          </div>
+
+          <!-- Daftar Peserta Utama -->
+          <div class="space-y-2" id="mainListContainer"></div>
+
+          <!-- Bagian Waiting List (Tampil jika peserta melebihi kuotaMaksimal) -->
+          <div id="waitingListSection" class="hidden mt-6 pt-5 border-t border-dashed border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-amber-800 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                Waiting List (Cadangan)
+              </h3>
+              <span id="waitingCountBadge" class="text-xs font-semibold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">0 Orang</span>
+            </div>
+            <div class="space-y-2" id="waitingListContainer"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 2: Acak Pasangan Ganda (Shuffle) -->
+      <div id="tabContentShuffle" class="hidden space-y-5">
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Acak Pasangan Ganda (2 vs 2)</h2>
+              <p class="text-xs text-slate-500">Mengambil pemain dari daftar <strong>Peserta Utama</strong> dan membaginya secara acak per lapangan.</p>
+            </div>
+            <button
+              type="button"
+              onclick="shuffleDoubles()"
+              class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm font-bold shadow-sm transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+              Acak Pasangan Ganda
+            </button>
+          </div>
+
+          <!-- Hasil Acakan -->
+          <div id="shuffleResult" class="space-y-3">
+            <div class="text-center py-8 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-slate-500 text-sm">Klik tombol <strong>Acak Pasangan Ganda</strong> di atas untuk membagi tim secara otomatis.</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 max-w-[90vw]">
+      <span id="toastMessage">Berhasil!</span>
+    </div>
+
+    <script>
+      // =========================================================================
+      // KONFIGURASI UTAMA (Ubah sesuai jadwal & link Google Apps Script kamu)
+      // =========================================================================
+      const CONFIG = {
+        // Kosongkan ("") untuk Mode Demo (data tersimpan di browser).
+        // Isi dengan URL Web App Google Apps Script untuk mode live Google Sheets.
+        SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyu755ccPpDw5S86R40axMlOygUg91YBwJxrrFk3GNGu29RGCwB6DgKzeYNsa0M3ZM9/exec",
+        namaKomunitas: "Mabar Badminton Rutin",
+        hariTanggal: "Sabtu, 12 Desember 2026",
+        jamMain: "19.00 - 22.00 WIB",
+        namaGor: "GOR Badminton",
+        linkMaps: "https://maps.google.com",
+        jumlahLapangan: "2 Lapangan",
+        biayaPatungan: "Rp 35.000 / orang",
+        infoPembayaran: "BCA 1234567890 a.n. Admin Mabar",
+        kuotaMaksimal: 16,
+      };
+
+      // Kunci localStorage untuk Mode Demo
+      const DEMO_STORAGE_KEY = "mabar_badminton_demo_v1";
+
+      // Data contoh awal untuk Mode Demo (6 peserta)
+      const INITIAL_DEMO_DATA = [
+        { id: "d1", nama: "Kang Jem", wa: "081234567801", level: "Kompetitif", catatan: "Bawa kok 2 slop", status: "Lunas" },
+        { id: "d2", nama: "Rizky", wa: "081234567802", level: "Menengah", catatan: "", status: "Lunas" },
+        { id: "d3", nama: "Fajar", wa: "081234567803", level: "Menengah", catatan: "Datang jam 19.15", status: "Belum" },
+        { id: "d4", nama: "Deni", wa: "081234567804", level: "Santai", catatan: "", status: "Lunas" },
+        { id: "d5", nama: "Agung", wa: "081234567805", level: "Kompetitif", catatan: "", status: "Belum" },
+        { id: "d6", nama: "Budi", wa: "081234567806", level: "Santai", catatan: "Pinjam raket cadangan", status: "Belum" },
+      ];
+
+      // State aplikasi
+      let participants = [];
+      let isDemoMode = !CONFIG.SCRIPT_URL || CONFIG.SCRIPT_URL.trim() === "";
+      let toastTimer = null;
+
+      // =========================================================================
+      // INISIALISASI HALAMAN
+      // =========================================================================
+      document.addEventListener("DOMContentLoaded", () => {
+        renderConfigUI();
+        if (isDemoMode) {
+          document.getElementById("demoBanner").classList.remove("hidden");
+        }
+        loadParticipants(false);
+
+        // Event listener salin rekening
+        document.getElementById("btnCopyRek").addEventListener("click", () => {
+          copyToClipboard(CONFIG.infoPembayaran, "Info pembayaran berhasil disalin!");
+        });
+
+        // Event listener form ngelist
+        document.getElementById("ngelistForm").addEventListener("submit", handleFormSubmit);
+      });
+
+      // Mengisi informasi statis dari objek CONFIG ke UI
+      function renderConfigUI() {
+        document.title = CONFIG.namaKomunitas;
+        document.getElementById("headerTitle").textContent = CONFIG.namaKomunitas;
+        document.getElementById("infoTanggal").textContent = CONFIG.hariTanggal;
+        document.getElementById("infoJam").textContent = CONFIG.jamMain;
+        document.getElementById("infoLapangan").textContent = CONFIG.jumlahLapangan;
+        document.getElementById("infoGor").textContent = CONFIG.namaGor;
+        document.getElementById("btnMaps").href = CONFIG.linkMaps;
+        document.getElementById("infoBiaya").textContent = CONFIG.biayaPatungan;
+        document.getElementById("infoPembayaran").textContent = CONFIG.infoPembayaran;
+      }
+
+      // =========================================================================
+      // NAVIGASI TAB
+      // =========================================================================
+      function switchTab(tabName) {
+        const btnList = document.getElementById("tabBtnList");
+        const btnShuffle = document.getElementById("tabBtnShuffle");
+        const contentList = document.getElementById("tabContentList");
+        const contentShuffle = document.getElementById("tabContentShuffle");
+
+        if (tabName === "list") {
+          contentList.classList.remove("hidden");
+          contentShuffle.classList.add("hidden");
+          btnList.className = "py-2.5 px-3 rounded-xl text-sm font-bold transition bg-white text-emerald-700 shadow-sm";
+          btnShuffle.className = "py-2.5 px-3 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900";
+        } else {
+          contentList.classList.add("hidden");
+          contentShuffle.classList.remove("hidden");
+          btnShuffle.className = "py-2.5 px-3 rounded-xl text-sm font-bold transition bg-white text-emerald-700 shadow-sm";
+          btnList.className = "py-2.5 px-3 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900";
+        }
+      }
+
+      // =========================================================================
+      // LOAD & SIMPAN DATA (MODE DEMO & GOOGLE SHEETS)
+      // =========================================================================
+      async function loadParticipants(showFeedback = false) {
+        const refreshIcon = document.getElementById("refreshIcon");
+        refreshIcon.classList.add("animate-spin");
+
+        try {
+          if (isDemoMode) {
+            const saved = localStorage.getItem(DEMO_STORAGE_KEY);
+            if (saved) {
+              participants = JSON.parse(saved);
+            } else {
+              participants = [...INITIAL_DEMO_DATA];
+              localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(participants));
+            }
+            renderParticipants();
+            if (showFeedback) showToast("Daftar peserta diperbarui (Mode Demo)");
+          } else {
+            // Ambil data dari Google Apps Script (GET)
+            const response = await fetch(CONFIG.SCRIPT_URL);
+            if (!response.ok) throw new Error("Gagal mengambil data dari server.");
+            const data = await response.json();
+
+            // Mendukung format array langsung atau { data: [...] }
+            const rawList = Array.isArray(data) ? data : Array.isArray(data.data) ? data.data : [];
+            participants = rawList.map((item, idx) => ({
+              id: item.id || `row_${idx + 1}`,
+              nama: item.nama || item.Nama || "-",
+              wa: item.wa || item.WA || "",
+              level: item.level || item.Level || "Menengah",
+              catatan: item.catatan || item.Catatan || "",
+              status: item.status || item.Status || "Belum",
+            }));
+
+            renderParticipants();
+            if (showFeedback) showToast("Daftar peserta berhasil diperbarui!");
+          }
+        } catch (err) {
+          console.error("Error loadParticipants:", err);
+          showToast("Gagal memuat data. Periksa koneksi atau SCRIPT_URL.");
+        } finally {
+          refreshIcon.classList.remove("animate-spin");
+        }
+      }
+
+      async function handleFormSubmit(e) {
+        e.preventDefault();
+
+        const namaInput = document.getElementById("inputNama");
+        const waInput = document.getElementById("inputWa");
+        const levelInput = document.getElementById("inputLevel");
+        const catatanInput = document.getElementById("inputCatatan");
+
+        const nama = namaInput.value.trim();
+        const wa = waInput.value.trim();
+        const level = levelInput.value;
+        const catatan = catatanInput.value.trim();
+
+        if (!nama) {
+          showToast("Nama / panggilan wajib diisi!");
+          namaInput.focus();
+          return;
+        }
+
+        setSubmitLoading(true);
+
+        try {
+          if (isDemoMode) {
+            // Simulasi jeda jaringan singkat agar terasa natural
+            await new Promise((r) => setTimeout(r, 300));
+            const newEntry = {
+              id: "d_" + Date.now(),
+              nama,
+              wa,
+              level,
+              catatan,
+              status: "Belum",
+            };
+            participants.push(newEntry);
+            localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(participants));
+            renderParticipants();
+            e.target.reset();
+            showToast(`${nama} berhasil masuk list!`);
+          } else {
+            // Kirim POST dengan text/plain agar terhindar dari CORS preflight Apps Script
+            const payload = JSON.stringify({ nama, wa, level, catatan });
+            const response = await fetch(CONFIG.SCRIPT_URL, {
+              method: "POST",
+              headers: {
+                "Content-Type": "text/plain;charset=utf-8",
+              },
+              body: payload,
+            });
+
+            if (!response.ok) throw new Error("Gagal mengirim pendaftaran.");
+            e.target.reset();
+            showToast(`${nama} berhasil ngelist! Memperbarui daftar...`);
+            await loadParticipants(false);
+          }
+        } catch (err) {
+          console.error("Error handleFormSubmit:", err);
+          showToast("Terjadi kesalahan saat mendaftar. Coba lagi.");
+        } finally {
+          setSubmitLoading(false);
+        }
+      }
+
+      function setSubmitLoading(isLoading) {
+        const btn = document.getElementById("btnSubmit");
+        const text = document.getElementById("btnSubmitText");
+        const spinner = document.getElementById("btnSubmitSpinner");
+        btn.disabled = isLoading;
+        text.textContent = isLoading ? "Mengirim..." : "Ngelist Sekarang";
+        spinner.classList.toggle("hidden", !isLoading);
+      }
+
+      // Toggle status bayar khusus Mode Demo agar user bisa mencoba UI
+      function toggleDemoPaymentStatus(id) {
+        if (!isDemoMode) return;
+        const target = participants.find((p) => p.id === id);
+        if (!target) return;
+        target.status = target.status === "Lunas" ? "Belum" : "Lunas";
+        localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(participants));
+        renderParticipants();
+        showToast(`Status ${target.nama} diubah jadi ${target.status}`);
+      }
+
+      // =========================================================================
+      // RENDER DAFTAR PESERTA, PROGRESS BAR & WAITING LIST
+      // =========================================================================
+      function renderParticipants() {
+        const mainList = participants.slice(0, CONFIG.kuotaMaksimal);
+        const waitingList = participants.slice(CONFIG.kuotaMaksimal);
+        const isFull = mainList.length >= CONFIG.kuotaMaksimal;
+
+        // Update Progress Bar & Status Badge
+        const percent = Math.min(100, Math.round((mainList.length / CONFIG.kuotaMaksimal) * 100));
+        document.getElementById("quotaText").textContent = `${mainList.length} / ${CONFIG.kuotaMaksimal} Slot Terisi`;
+        const quotaBar = document.getElementById("quotaBar");
+        quotaBar.style.width = `${percent}%`;
+        quotaBar.className = `h-full rounded-full transition-all duration-500 ${isFull ? "bg-amber-500" : "bg-emerald-600"}`;
+
+        const statusBadge = document.getElementById("statusBadgeHeader");
+        const formHint = document.getElementById("formSlotHint");
+        if (isFull) {
+          statusBadge.textContent = "Penuh - Waiting List";
+          statusBadge.className = "shrink-0 inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40";
+          formHint.textContent = "Masuk Waiting List";
+          formHint.className = "text-xs font-medium text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg";
+        } else {
+          statusBadge.textContent = "Slot Tersedia";
+          statusBadge.className = "shrink-0 inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30";
+          formHint.textContent = `Sisa ${CONFIG.kuotaMaksimal - mainList.length} Slot Utama`;
+          formHint.className = "text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg";
+        }
+
+        // Subtitle ringkasan
+        const lunasCount = mainList.filter((p) => String(p.status).toLowerCase() === "lunas").length;
+        document.getElementById("listSubtitle").textContent = `${mainList.length} peserta utama (${lunasCount} lunas)` + (waitingList.length > 0 ? ` • ${waitingList.length} waiting list` : "");
+
+        // Render Peserta Utama
+        const mainContainer = document.getElementById("mainListContainer");
+        if (mainList.length === 0) {
+          mainContainer.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-slate-500 text-sm">
+            Belum ada yang ngelist. Jadilah yang pertama!
+          </div>`;
+        } else {
+          mainContainer.innerHTML = mainList.map((p, index) => buildParticipantRow(p, index + 1, false)).join("");
+        }
+
+        // Render Waiting List
+        const wlSection = document.getElementById("waitingListSection");
+        const wlContainer = document.getElementById("waitingListContainer");
+        if (waitingList.length > 0) {
+          wlSection.classList.remove("hidden");
+          document.getElementById("waitingCountBadge").textContent = `${waitingList.length} Orang`;
+          wlContainer.innerHTML = waitingList.map((p, index) => buildParticipantRow(p, index + 1, true)).join("");
+        } else {
+          wlSection.classList.add("hidden");
+          wlContainer.innerHTML = "";
+        }
+      }
+
+      function buildParticipantRow(p, number, isWaiting) {
+        const isLunas = String(p.status).toLowerCase() === "lunas";
+
+        // Warna badge level
+        let levelClass = "bg-slate-100 text-slate-700";
+        if (p.level === "Kompetitif") levelClass = "bg-rose-50 text-rose-700 border border-rose-200";
+        else if (p.level === "Menengah") levelClass = "bg-sky-50 text-sky-700 border border-sky-200";
+        else if (p.level === "Santai") levelClass = "bg-emerald-50 text-emerald-700 border border-emerald-200";
+
+        // Warna badge status bayar
+        const statusBadge = isLunas
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Lunas</span>`
+          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Belum</span>`;
+
+        // Tombol toggle khusus Mode Demo
+        const demoToggleBtn = isDemoMode
+          ? `<button type="button" onclick="toggleDemoPaymentStatus('${escapeHtml(p.id)}')" title="Klik untuk coba ubah status bayar (Mode Demo)"
+             class="text-[11px] font-medium text-slate-500 hover:text-emerald-700 underline ml-1.5 cursor-pointer">Ubah</button>`
+          : "";
+
+        const numberStyle = isWaiting ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-700";
+
+        return `
+        <div class="flex items-start sm:items-center justify-between gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50/60 hover:bg-slate-50 transition">
+          <div class="flex items-start gap-3 min-w-0">
+            <span class="w-7 h-7 rounded-lg ${numberStyle} text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+              ${isWaiting ? "WL" + number : number}
+            </span>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <p class="font-semibold text-sm text-slate-900 truncate">${escapeHtml(p.nama)}</p>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium ${levelClass}">
+                  ${escapeHtml(p.level)}
+                </span>
+              </div>
+              ${p.catatan ? `<p class="text-xs text-slate-500 mt-0.5 break-words">Catatan: ${escapeHtml(p.catatan)}</p>` : ""}
+            </div>
+          </div>
+          <div class="flex items-center shrink-0">
+            ${statusBadge}
+            ${demoToggleBtn}
+          </div>
+        </div>`;
+      }
+
+      // =========================================================================
+      // SALIN LIST FORMAT WHATSAPP
+      // =========================================================================
+      function copyWhatsAppList() {
+        const mainList = participants.slice(0, CONFIG.kuotaMaksimal);
+        const waitingList = participants.slice(CONFIG.kuotaMaksimal);
+
+        let text = `🏸 *${CONFIG.namaKomunitas.toUpperCase()}*\n`;
+        text += `📅 ${CONFIG.hariTanggal}\n`;
+        text += `⏰ ${CONFIG.jamMain} (${CONFIG.jumlahLapangan})\n`;
+        text += `📍 ${CONFIG.namaGor}\n`;
+        text += `💰 ${CONFIG.biayaPatungan}\n`;
+        text += `💳 ${CONFIG.infoPembayaran}\n\n`;
+        text += `*DAFTAR PESERTA (${mainList.length}/${CONFIG.kuotaMaksimal}):*\n`;
+
+        if (mainList.length === 0) {
+          text += `_Belum ada peserta_\n`;
+        } else {
+          mainList.forEach((p, idx) => {
+            const icon = String(p.status).toLowerCase() === "lunas" ? "✅" : "⏳";
+            const note = p.catatan ? ` (${p.catatan})` : "";
+            text += `${idx + 1}. ${p.nama} [${p.level}] ${icon}${note}\n`;
+          });
+        }
+
+        if (waitingList.length > 0) {
+          text += `\n*WAITING LIST:*\n`;
+          waitingList.forEach((p, idx) => {
+            const note = p.catatan ? ` (${p.catatan})` : "";
+            text += `WL${idx + 1}. ${p.nama} [${p.level}]${note}\n`;
+          });
+        }
+
+        text += `\n_Keterangan: ✅ Lunas | ⏳ Belum Bayar_`;
+        copyToClipboard(text, "Format list WhatsApp berhasil disalin!");
+      }
+
+      // =========================================================================
+      // ACAK PASANGAN GANDA (SHUFFLE 2 VS 2)
+      // =========================================================================
+      function shuffleDoubles() {
+        const mainList = participants.slice(0, CONFIG.kuotaMaksimal);
+        const resultContainer = document.getElementById("shuffleResult");
+
+        if (mainList.length < 4) {
+          resultContainer.innerHTML = `
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm text-center">
+            Minimal butuh <strong>4 peserta utama</strong> untuk membuat 1 pertandingan ganda (2 vs 2). Saat ini baru ada ${mainList.length} peserta.
+          </div>`;
+          return;
+        }
+
+        // Fisher-Yates Shuffle
+        const shuffled = [...mainList];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+
+        const totalMatches = Math.floor(shuffled.length / 4);
+        const restingPlayers = shuffled.slice(totalMatches * 4);
+
+        let html = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">`;
+
+        for (let m = 0; m < totalMatches; m++) {
+          const p1 = shuffled[m * 4];
+          const p2 = shuffled[m * 4 + 1];
+          const p3 = shuffled[m * 4 + 2];
+          const p4 = shuffled[m * 4 + 3];
+
+          html += `
+          <div class="rounded-2xl border border-emerald-200 bg-gradient-to-b from-emerald-50/70 to-white p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-emerald-100">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+                Lapangan ${m + 1}
+              </span>
+              <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                Ganda
+              </span>
+            </div>
+
+            <!-- Tim A -->
+            <div class="bg-white rounded-xl p-2.5 border border-slate-200 text-center">
+              <p class="text-[11px] font-semibold text-slate-400 uppercase mb-1">Tim A</p>
+              <p class="text-sm font-bold text-slate-900">
+                ${escapeHtml(p1.nama)} <span class="text-emerald-600">&amp;</span> ${escapeHtml(p2.nama)}
+              </p>
+            </div>
+
+            <div class="text-center my-1.5">
+              <span class="inline-block text-[11px] font-extrabold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">VS</span>
+            </div>
+
+            <!-- Tim B -->
+            <div class="bg-white rounded-xl p-2.5 border border-slate-200 text-center">
+              <p class="text-[11px] font-semibold text-slate-400 uppercase mb-1">Tim B</p>
+              <p class="text-sm font-bold text-slate-900">
+                ${escapeHtml(p3.nama)} <span class="text-emerald-600">&amp;</span> ${escapeHtml(p4.nama)}
+              </p>
+            </div>
+          </div>`;
+        }
+
+        html += `</div>`;
+
+        // Tampilkan pemain yang istirahat (bye) jika ada
+        if (restingPlayers.length > 0) {
+          html += `
+          <div class="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+            <p class="text-xs font-bold text-amber-900 uppercase tracking-wide mb-1.5">
+              Istirahat / Bye (${restingPlayers.length} Orang)
+            </p>
+            <div class="flex flex-wrap gap-2">
+              ${restingPlayers
+                .map(
+                  (p) => `
+                <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-semibold bg-white text-amber-900 border border-amber-200">
+                  ${escapeHtml(p.nama)}
+                </span>
+              `
+                )
+                .join("")}
+            </div>
+          </div>`;
+        }
+
+        resultContainer.innerHTML = html;
+        showToast("Pasangan ganda berhasil diacak!");
+      }
+
+      // =========================================================================
+      // UTILITAS (CLIPBOARD, TOAST, ESCAPE HTML)
+      // =========================================================================
+      function copyToClipboard(text, successMessage) {
+        try {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.left = "-9999px";
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          document.body.removeChild(textarea);
+          showToast(successMessage);
+        } catch (err) {
+          console.error("Gagal menyalin:", err);
+          showToast("Gagal menyalin teks.");
+        }
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        const toastMsg = document.getElementById("toastMessage");
+        toastMsg.textContent = message;
+        toast.classList.remove("hidden", "toast-enter");
+        // Trigger reflow agar animasi selalu berjalan
+        void toast.offsetWidth;
+        toast.classList.add("toast-enter");
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add("hidden");
+        }, 2800);
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+      }
+    </script>
+  </body>
+</html>
