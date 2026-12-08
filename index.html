@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jadwal & Pendaftaran Mabar Badminton</title>
+  <title>Komunitas Mabar Badminton</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,253 +20,408 @@
     }
   </style>
 </head>
-<body class="text-slate-800 antialiased pb-12">
+<body class="text-slate-800 antialiased">
 
-  <!-- Header Banner -->
-  <header class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-800 text-white pt-6 pb-14 px-4 shadow-md">
-    <div class="max-w-3xl mx-auto flex items-start justify-between gap-3">
-      <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 backdrop-blur-sm">
-          <!-- Shuttlecock Icon -->
-          <svg class="w-6 h-6 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L8 11h8L12 2z"/>
-            <path d="M8 11l-2 5h12l-2-5"/>
-            <path d="M9 16v3a3 3 0 0 0 6 0v-3"/>
-          </svg>
+  <!-- ======================================================================= -->
+  <!-- VIEW 1: LANDING PAGE / HALAMAN DEPAN (MUNCUL PERTAMA KALI)              -->
+  <!-- ======================================================================= -->
+  <div id="view-landing" class="min-h-screen flex flex-col">
+    
+    <!-- Top Navbar -->
+    <nav class="bg-emerald-950/95 text-white border-b border-white/10 sticky top-0 z-30 backdrop-blur-md">
+      <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center">
+            <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L8 11h8L12 2z"/>
+              <path d="M8 11l-2 5h12l-2-5"/>
+              <path d="M9 16v3a3 3 0 0 0 6 0v-3"/>
+            </svg>
+          </div>
+          <span class="font-extrabold text-sm tracking-tight">MABAR BADMINTON</span>
         </div>
-        <div>
-          <p class="text-[11px] font-bold tracking-wider uppercase text-emerald-300">Jadwal & Pendaftaran</p>
-          <h1 id="cfg-judul" class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">Mabar Badminton Rutin</h1>
-        </div>
+        <button onclick="bukaHalamanMabar()" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-xs transition">
+          Masuk List &rarr;
+        </button>
       </div>
-      <span id="badge-status-sesi" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 shrink-0">
-        Slot Tersedia
-      </span>
-    </div>
-  </header>
+    </nav>
 
-  <!-- Main Content -->
-  <main class="max-w-3xl mx-auto px-4 -mt-8 space-y-5">
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-800 text-white pt-10 pb-20 px-4">
+      <div class="max-w-4xl mx-auto text-center space-y-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-emerald-200 border border-white/15">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Open Slot &bull; Semua Level Welcome
+        </span>
+        
+        <h1 id="hero-judul" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-2xl mx-auto">
+          Mabar Badminton Rutin
+        </h1>
+        
+        <p class="text-sm sm:text-base text-emerald-100/85 max-w-xl mx-auto leading-relaxed">
+          Cari keringat, tambah relasi, dan main bareng tanpa ribet. Cek kuota lapangan secara langsung dan amankan slot mainmu sebelum penuh!
+        </p>
 
-    <!-- Card Info Sesi -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-        <!-- Hari & Tanggal -->
-        <div class="flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-          </div>
-          <div>
-            <p class="text-xs text-slate-500 font-medium">Hari & Tanggal</p>
-            <p id="cfg-tanggal" class="text-sm sm:text-base font-bold text-slate-800">Sabtu, 12 Desember 2026</p>
-          </div>
-        </div>
-
-        <!-- Jam Main & Lapangan -->
-        <div class="flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-          </div>
-          <div>
-            <p class="text-xs text-slate-500 font-medium">Jam Main & Lapangan</p>
-            <p class="text-sm sm:text-base font-bold text-slate-800">
-              <span id="cfg-jam">19.00 - 22.00 WIB</span> &bull; <span id="cfg-lapangan" class="text-emerald-700">2 Lapangan</span>
-            </p>
-          </div>
-        </div>
-
-        <!-- Lokasi GOR -->
-        <div class="flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-          </div>
-          <div>
-            <p class="text-xs text-slate-500 font-medium">Lokasi GOR</p>
-            <div class="flex flex-wrap items-center gap-2 mt-0.5">
-              <span id="cfg-gor" class="text-sm sm:text-base font-bold text-slate-800">GOR Badminton</span>
-              <a id="cfg-maps" href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">
-                Buka Maps
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                  <polyline points="15 3 21 3 21 9"></polyline>
-                  <line x1="10" y1="14" x2="21" y2="3"></line>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Biaya Patungan & Rekening -->
-        <div class="flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
-              <line x1="2" y1="10" x2="22" y2="10"></line>
-            </svg>
-          </div>
-          <div>
-            <p class="text-xs text-slate-500 font-medium">Biaya Patungan (<span id="cfg-biaya" class="font-bold text-slate-700">Rp 35.000 / orang</span>)</p>
-            <p id="cfg-rekening" class="text-sm font-bold text-slate-800 mt-0.5">BCA 1234567890 a.n. Admin Mabar</p>
-            <button onclick="copyRekening()" id="btn-copy-rek"
-                    class="mt-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
-              Salin Rek
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Progress Bar Kuota -->
-      <div class="mt-5 pt-4 border-t border-slate-100">
-        <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
-          <span class="text-slate-700">Kuota Pemain</span>
-          <span id="kuota-label" class="text-emerald-700">0 / 16 Slot Terisi</span>
-        </div>
-        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-          <div id="kuota-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button onclick="bukaHalamanMabar()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-extrabold text-sm shadow-lg shadow-emerald-950/30 transition active:scale-[0.98]">
+            Ngelist / Daftar Sekarang &rarr;
+          </button>
+          <a href="#info-aturan" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 transition">
+            Lihat Info & Aturan Main
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Navigation Tabs -->
-    <div class="bg-slate-200/70 p-1 rounded-xl grid grid-cols-2 gap-1">
-      <button id="tab-btn-daftar" onclick="switchTab('daftar')" class="tab-active py-2.5 px-4 rounded-lg text-sm font-bold transition">
-        Daftar & Ngelist
-      </button>
-      <button id="tab-btn-acak" onclick="switchTab('acak')" class="py-2.5 px-4 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-800 transition">
-        Acak Pasangan
-      </button>
-    </div>
-
-    <!-- TAB 1: DAFTAR & NGELIST -->
-    <div id="panel-daftar" class="space-y-5">
-
-      <!-- Form Pendaftaran -->
-      <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-        <div class="flex items-center justify-between gap-2 mb-4">
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Form Ngelist Mabar</h2>
-          <span id="sisa-slot-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700">
-            Sisa 16 Slot Utama
+    <!-- Highlight Jadwal Terdekat (Live dari Google Sheets) -->
+    <section class="max-w-4xl mx-auto px-4 -mt-12 w-full">
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Sesi Terdekat</p>
+            <h2 id="land-tanggal" class="text-base sm:text-lg font-extrabold text-slate-800">Sabtu, 12 Desember 2026</h2>
+          </div>
+          <span id="land-kuota-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            0 / 16 Slot Terisi
           </span>
         </div>
 
-        <form id="form-ngelist" onsubmit="submitPendaftaran(event)" class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama / Panggilan <span class="text-red-500">*</span></label>
-              <input type="text" id="input-nama" required placeholder="Contoh: Kang Jem"
-                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WA <span class="text-slate-400 font-normal">(opsional)</span></label>
-              <input type="tel" id="input-wa" placeholder="Contoh: 08123456789"
-                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent" />
-            </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="text-xs text-slate-500 font-medium">Waktu & Lapangan</p>
+            <p id="land-jam" class="font-bold text-slate-800 mt-0.5">19.00 - 22.00 WIB (2 Lapangan)</p>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">Level Main</label>
-              <select id="input-level"
-                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent">
-                <option value="Pemula">Pemula</option>
-                <option value="Menengah" selected>Menengah</option>
-                <option value="Mahir">Mahir</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">Catatan <span class="text-slate-400 font-normal">(opsional)</span></label>
-              <input type="text" id="input-catatan" placeholder="Misal: datang agak telat"
-                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent" />
-            </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="text-xs text-slate-500 font-medium">Lokasi GOR</p>
+            <p id="land-gor" class="font-bold text-slate-800 mt-0.5">GOR Badminton</p>
           </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="text-xs text-slate-500 font-medium">Patungan Lapangan + Kok</p>
+            <p id="land-biaya" class="font-bold text-emerald-700 mt-0.5">Rp 35.000 / orang</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <button type="submit" id="btn-submit"
-                  class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
-            <span>Ngelist Sekarang</span>
+    <!-- Alur & Aturan Main -->
+    <section id="info-aturan" class="max-w-4xl mx-auto px-4 py-10 w-full space-y-8 flex-1">
+      
+      <!-- 3 Langkah Ikut Mabar -->
+      <div>
+        <h3 class="text-center text-lg sm:text-xl font-extrabold text-slate-800 mb-6">Cara Ikut Mabar</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+            <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-sm flex items-center justify-center mb-3">1</div>
+            <h4 class="font-bold text-slate-800 text-sm mb-1">Isi Form Ngelist</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">Klik tombol daftar, masukkan nama panggilan dan level main agar pembagian tim seimbang.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+            <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-sm flex items-center justify-center mb-3">2</div>
+            <h4 class="font-bold text-slate-800 text-sm mb-1">Transfer Patungan</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">Lakukan pembayaran patungan ke rekening yang tertera untuk mengamankan slot utama.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+            <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-sm flex items-center justify-center mb-3">3</div>
+            <h4 class="font-bold text-slate-800 text-sm mb-1">Datang & Main</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">Datang 10–15 menit sebelum jam mulai untuk pemanasan dan pembagian pasangan ganda.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ketentuan Singkat -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
+        <h3 class="font-extrabold text-slate-800 text-base mb-3">Catatan & Ketentuan Mabar</h3>
+        <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+          <li class="flex items-start gap-2">
+            <span class="text-emerald-600 font-bold">&bull;</span>
+            <span>Sistem main <b>Ganda (2 vs 2)</b> dengan sistem poin 30 tanpa setting (atau menyesuaikan waktu).</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-emerald-600 font-bold">&bull;</span>
+            <span>Biaya patungan sudah termasuk <b>sewa lapangan dan shuttlecock</b>.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-emerald-600 font-bold">&bull;</span>
+            <span>Jika kuota utama sudah penuh, pendaftar otomatis masuk <b>Waiting List</b> dan naik jika ada yang batal.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-emerald-600 font-bold">&bull;</span>
+            <span>Konfirmasi batal maksimal <b>H-1 (24 jam sebelum main)</b> agar slot bisa dialihkan ke cadangan.</span>
+          </li>
+        </ul>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 flex justify-end">
+          <button onclick="bukaHalamanMabar()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition">
+            Lihat Daftar Peserta & Ngelist &rarr;
           </button>
-        </form>
-      </section>
-
-      <!-- Daftar Peserta -->
-      <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Daftar Peserta</h2>
-            <p id="ringkasan-peserta" class="text-xs text-slate-500 mt-0.5">0 peserta utama (0 lunas)</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="loadData()" id="btn-refresh"
-                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <polyline points="23 4 23 10 17 10"></polyline>
-                <polyline points="1 20 1 14 7 14"></polyline>
-                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-              </svg>
-              Refresh
-            </button>
-            <button onclick="copyListWA()" id="btn-copy-wa"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              Salin List WA
-            </button>
-          </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Container List Peserta Utama -->
-        <div id="list-peserta-container" class="space-y-2.5">
-          <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 text-sm text-slate-400">
-            Memuat data peserta...
-          </div>
-        </div>
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-400">
+      Komunitas Mabar Badminton &bull; Dikelola via GitHub Pages & Google Sheets
+    </footer>
+  </div>
 
-        <!-- Container Waiting List (muncul jika melebihi kuota) -->
-        <div id="waiting-list-section" class="hidden mt-6 pt-5 border-t border-slate-100">
-          <h3 class="text-sm font-extrabold text-amber-700 mb-2.5 flex items-center gap-1.5">
-            <span>Waiting List (Cadangan)</span>
-          </h3>
-          <div id="list-waiting-container" class="space-y-2"></div>
-        </div>
-      </section>
-    </div>
 
-    <!-- TAB 2: ACAK PASANGAN GANDA -->
-    <div id="panel-acak" class="hidden space-y-5">
-      <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Acak Pasangan Ganda (2 vs 2)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Mengacak daftar peserta utama menjadi pertandingan ganda.</p>
-          </div>
-          <button onclick="acakPasangan()"
-                  class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition">
-            Acak Ulang Tim
+  <!-- ======================================================================= -->
+  <!-- VIEW 2: HALAMAN UTAMA MABAR (FORM NGELIST, LIST PESERTA & ACAK TIM)     -->
+  <!-- ======================================================================= -->
+  <div id="view-mabar" class="hidden pb-12">
+
+    <!-- Header Banner -->
+    <header class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-800 text-white pt-5 pb-14 px-4 shadow-md">
+      <div class="max-w-3xl mx-auto">
+        <!-- Tombol Kembali ke Halaman Depan -->
+        <div class="mb-4">
+          <button onclick="bukaHalamanDepan()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-200 hover:text-white transition">
+            &larr; Kembali ke Beranda
           </button>
         </div>
 
-        <div id="hasil-acak-container" class="space-y-3">
-          <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 text-sm text-slate-400">
-            Klik tombol <b>Acak Ulang Tim</b> untuk membagi pasangan.
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 backdrop-blur-sm">
+              <svg class="w-6 h-6 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L8 11h8L12 2z"/>
+                <path d="M8 11l-2 5h12l-2-5"/>
+                <path d="M9 16v3a3 3 0 0 0 6 0v-3"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold tracking-wider uppercase text-emerald-300">Jadwal & Pendaftaran</p>
+              <h1 id="cfg-judul" class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">Mabar Badminton Rutin</h1>
+            </div>
+          </div>
+          <span id="badge-status-sesi" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 shrink-0">
+            Slot Tersedia
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-3xl mx-auto px-4 -mt-8 space-y-5">
+
+      <!-- Card Info Sesi -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <!-- Hari & Tanggal -->
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-medium">Hari & Tanggal</p>
+              <p id="cfg-tanggal" class="text-sm sm:text-base font-bold text-slate-800">Sabtu, 12 Desember 2026</p>
+            </div>
+          </div>
+
+          <!-- Jam Main & Lapangan -->
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-medium">Jam Main & Lapangan</p>
+              <p class="text-sm sm:text-base font-bold text-slate-800">
+                <span id="cfg-jam">19.00 - 22.00 WIB</span> &bull; <span id="cfg-lapangan" class="text-emerald-700">2 Lapangan</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Lokasi GOR -->
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-medium">Lokasi GOR</p>
+              <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                <span id="cfg-gor" class="text-sm sm:text-base font-bold text-slate-800">GOR Badminton</span>
+                <a id="cfg-maps" href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">
+                  Buka Maps
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Biaya Patungan & Rekening -->
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-medium">Biaya Patungan (<span id="cfg-biaya" class="font-bold text-slate-700">Rp 35.000 / orang</span>)</p>
+              <p id="cfg-rekening" class="text-sm font-bold text-slate-800 mt-0.5">BCA 1234567890 a.n. Admin Mabar</p>
+              <button onclick="copyRekening()" id="btn-copy-rek"
+                      class="mt-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+                Salin Rek
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar Kuota -->
+        <div class="mt-5 pt-4 border-t border-slate-100">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
+            <span class="text-slate-700">Kuota Pemain</span>
+            <span id="kuota-label" class="text-emerald-700">0 / 16 Slot Terisi</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="kuota-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: 0%"></div>
           </div>
         </div>
       </section>
-    </div>
 
-  </main>
+      <!-- Navigation Tabs -->
+      <div class="bg-slate-200/70 p-1 rounded-xl grid grid-cols-2 gap-1">
+        <button id="tab-btn-daftar" onclick="switchTab('daftar')" class="tab-active py-2.5 px-4 rounded-lg text-sm font-bold transition">
+          Daftar & Ngelist
+        </button>
+        <button id="tab-btn-acak" onclick="switchTab('acak')" class="py-2.5 px-4 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-800 transition">
+          Acak Pasangan
+        </button>
+      </div>
+
+      <!-- TAB 1: DAFTAR & NGELIST -->
+      <div id="panel-daftar" class="space-y-5">
+
+        <!-- Form Pendaftaran -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Form Ngelist Mabar</h2>
+            <span id="sisa-slot-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700">
+              Sisa 16 Slot Utama
+            </span>
+          </div>
+
+          <form id="form-ngelist" onsubmit="submitPendaftaran(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama / Panggilan <span class="text-red-500">*</span></label>
+                <input type="text" id="input-nama" required placeholder="Contoh: Kang Jem"
+                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WA <span class="text-slate-400 font-normal">(opsional)</span></label>
+                <input type="tel" id="input-wa" placeholder="Contoh: 08123456789"
+                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Level Main</label>
+                <select id="input-level"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent">
+                  <option value="Pemula">Pemula</option>
+                  <option value="Menengah" selected>Menengah</option>
+                  <option value="Mahir">Mahir</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Catatan <span class="text-slate-400 font-normal">(opsional)</span></label>
+                <input type="text" id="input-catatan" placeholder="Misal: datang agak telat"
+                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent" />
+              </div>
+            </div>
+
+            <button type="submit" id="btn-submit"
+                    class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+              <span>Ngelist Sekarang</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Daftar Peserta -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Daftar Peserta</h2>
+              <p id="ringkasan-peserta" class="text-xs text-slate-500 mt-0.5">0 peserta utama (0 lunas)</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="loadData()" id="btn-refresh"
+                      class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+                Refresh
+              </button>
+              <button onclick="copyListWA()" id="btn-copy-wa"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Salin List WA
+              </button>
+            </div>
+          </div>
+
+          <div id="list-peserta-container" class="space-y-2.5">
+            <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 text-sm text-slate-400">
+              Memuat data peserta...
+            </div>
+          </div>
+
+          <div id="waiting-list-section" class="hidden mt-6 pt-5 border-t border-slate-100">
+            <h3 class="text-sm font-extrabold text-amber-700 mb-2.5 flex items-center gap-1.5">
+              <span>Waiting List (Cadangan)</span>
+            </h3>
+            <div id="list-waiting-container" class="space-y-2"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 2: ACAK PASANGAN GANDA -->
+      <div id="panel-acak" class="hidden space-y-5">
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Acak Pasangan Ganda (2 vs 2)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Mengacak daftar peserta utama menjadi pertandingan ganda.</p>
+            </div>
+            <button onclick="acakPasangan()"
+                    class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition">
+              Acak Ulang Tim
+            </button>
+          </div>
+
+          <div id="hasil-acak-container" class="space-y-3">
+            <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 text-sm text-slate-400">
+              Klik tombol <b>Acak Ulang Tim</b> untuk membagi pasangan.
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
@@ -277,7 +432,6 @@
     // =========================================================================
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyu755ccPpDw5S86R40axMlOygUg91YBwJxrrFk3GNGu29RGCwB6DgKzeYNsa0M3ZM9/exec";
 
-    // Nilai default (akan otomatis ditimpa oleh isi sheet 'Pengaturan' jika sudah diisi)
     let appConfig = {
       judul: "Mabar Badminton Rutin",
       tanggal: "Sabtu, 12 Desember 2026",
@@ -292,11 +446,23 @@
 
     let daftarPeserta = [];
 
-    // Inisialisasi saat halaman dibuka
     document.addEventListener("DOMContentLoaded", () => {
       renderConfig();
       loadData();
     });
+
+    // Navigasi antar Halaman Depan (Landing) & Halaman Mabar
+    function bukaHalamanMabar() {
+      document.getElementById("view-landing").classList.add("hidden");
+      document.getElementById("view-mabar").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function bukaHalamanDepan() {
+      document.getElementById("view-mabar").classList.add("hidden");
+      document.getElementById("view-landing").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
@@ -330,6 +496,14 @@
     }
 
     function renderConfig() {
+      // Update Halaman Depan (Landing)
+      document.getElementById("hero-judul").textContent = appConfig.judul;
+      document.getElementById("land-tanggal").textContent = appConfig.tanggal;
+      document.getElementById("land-jam").textContent = `${appConfig.jam} (${appConfig.lapangan})`;
+      document.getElementById("land-gor").textContent = appConfig.gor;
+      document.getElementById("land-biaya").textContent = appConfig.biaya;
+
+      // Update Halaman Mabar
       document.getElementById("cfg-judul").textContent = appConfig.judul;
       document.title = appConfig.judul;
       document.getElementById("cfg-tanggal").textContent = appConfig.tanggal;
@@ -343,14 +517,18 @@
 
     async function loadData() {
       const btnRefresh = document.getElementById("btn-refresh");
-      btnRefresh.disabled = true;
-      btnRefresh.classList.add("opacity-60");
+      if (btnRefresh) {
+        btnRefresh.disabled = true;
+        btnRefresh.classList.add("opacity-60");
+      }
 
       if (!SCRIPT_URL || SCRIPT_URL.includes("MASUKKAN_URL")) {
         daftarPeserta = [];
         renderPeserta();
-        btnRefresh.disabled = false;
-        btnRefresh.classList.remove("opacity-60");
+        if (btnRefresh) {
+          btnRefresh.disabled = false;
+          btnRefresh.classList.remove("opacity-60");
+        }
         return;
       }
 
@@ -359,7 +537,6 @@
         const json = await res.json();
 
         if (json.status === "success") {
-          // Terapkan pengaturan dari tab 'Pengaturan' di Google Sheets
           if (json.settings) {
             const s = json.settings;
             if (s.judul) appConfig.judul = s.judul;
@@ -382,8 +559,10 @@
       } catch (err) {
         showToast("Koneksi gagal. Cek URL Apps Script.");
       } finally {
-        btnRefresh.disabled = false;
-        btnRefresh.classList.remove("opacity-60");
+        if (btnRefresh) {
+          btnRefresh.disabled = false;
+          btnRefresh.classList.remove("opacity-60");
+        }
       }
     }
 
@@ -397,7 +576,8 @@
       const jumlahLunas = utama.filter(p => p.status.toLowerCase() === "lunas").length;
       const persen = Math.min(100, Math.round((terisi / kuota) * 100));
 
-      // Update indikator kuota
+      // Update kuota di Halaman Depan & Halaman Mabar
+      document.getElementById("land-kuota-badge").textContent = `${terisi} / ${kuota} Slot Terisi`;
       document.getElementById("kuota-label").textContent = `${terisi} / ${kuota} Slot Terisi`;
       document.getElementById("kuota-bar").style.width = `${persen}%`;
       document.getElementById("ringkasan-peserta").textContent = `${terisi} peserta utama (${jumlahLunas} lunas)`;
@@ -417,7 +597,6 @@
         sisaBadge.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-700";
       }
 
-      // Render List Utama
       const container = document.getElementById("list-peserta-container");
       if (utama.length === 0) {
         container.innerHTML = `
@@ -428,7 +607,6 @@
         container.innerHTML = utama.map((p, idx) => createPlayerRow(p, idx + 1, false)).join("");
       }
 
-      // Render Waiting List
       const wlSection = document.getElementById("waiting-list-section");
       const wlContainer = document.getElementById("list-waiting-container");
       if (waiting.length > 0) {
@@ -567,7 +745,6 @@
         return;
       }
 
-      // Acak urutan pemain (Fisher-Yates Shuffle)
       const shuffled = [...utama];
       for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
